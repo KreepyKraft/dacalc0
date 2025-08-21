@@ -223,18 +223,34 @@ function getSelectedFabricators() {
     return selectedFabs;
 }
 
-function calculate() {
-    const resultsDiv = document.getElementById('results');
-    resultsDiv.innerHTML = ''; // Clear previous results
+for (const [item, mats] of Object.entries(data.breakdown)) {
+  const itemBlock = document.createElement('div');
+  itemBlock.className = 'breakdown-item-block';
 
-    const selectedFabricators = getSelectedFabricators();
+  // Item name with optional fabricator display
+  const itemTitle = document.createElement('div');
+  itemTitle.className = 'item-title';
+  itemTitle.textContent = item;
 
-    if (selectedFabricators.length === 0) {
-        const noFabMessage = document.createElement('p');
-        noFabMessage.textContent = 'No fabricators or refineries selected. This calculator assumes you have the necessary fabricators to craft the items.';
-        resultsDiv.appendChild(noFabMessage);
-    }
+  const fabricators = window.itemDetails[item]?.fabricators || [];
+  if (fabricators.length > 0) {
+    const fabTag = document.createElement('div');
+    fabTag.className = 'fabricator-chip';
+    fabTag.innerHTML = `⚙️ Crafted in: <strong>${fabricators.join(', ')}</strong>`;
+    itemBlock.appendChild(fabTag);
+  }
 
+  itemBlock.appendChild(itemTitle);
+
+  for (const [mat, amt] of Object.entries(mats)) {
+    const p = document.createElement('div');
+    p.className = 'breakdown-item';
+    p.textContent = `  - ${mat}: ${amt}`;
+    itemBlock.appendChild(p);
+  }
+
+  breakdownDiv.appendChild(itemBlock);
+}
 
     const selections = [];
     document.querySelectorAll('#items-container .item-row').forEach(rowDiv => {
