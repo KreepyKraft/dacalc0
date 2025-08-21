@@ -334,4 +334,16 @@ input[type="number"],
   .columns {
     grid-template-columns: 1fr;
   }
+/* --- Water + Time stacked inside single column --- */
+.column > .sub-column {
+  margin-bottom: var(--small-gap);
+  padding-bottom: var(--small-gap);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.column > .sub-column:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  }
 }
