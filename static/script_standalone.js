@@ -378,8 +378,20 @@ function renderResults(total, breakdown) {
     totalCols.className = 'columns';
     totalCols.appendChild(makeCol('🧱', 'Non-Craftable', baseMaterials));
     totalCols.appendChild(makeCol('⚙️', 'Craftable', craftedMaterials));
-    totalCols.appendChild(makeCol('💧', 'Water in mL', waterMaterials, true));
-    totalCols.appendChild(makeCol('⏳', 'Time in seconds', timeMaterials, true));
+const waterTimeWrapper = document.createElement('div');
+waterTimeWrapper.className = 'column'; // Stack vertically
+
+const waterCol = makeCol('💧', 'Water in mL', waterMaterials, true);
+const timeCol = makeCol('⏳', 'Time in seconds', timeMaterials, true);
+
+// Remove outer 'column' class from waterCol and timeCol 
+waterCol.className = 'sub-column';
+timeCol.className = 'sub-column';
+
+waterTimeWrapper.appendChild(waterCol);
+waterTimeWrapper.appendChild(timeCol);
+
+totalCols.appendChild(waterTimeWrapper);
 
     totalDiv.appendChild(totalCols);
 
